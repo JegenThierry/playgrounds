@@ -6,14 +6,22 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Happy Birthday</title>
   <link rel="stylesheet" href="reset.css" />
+  <link rel="stylesheet" href="../common/playground.css" />
   <link rel="stylesheet" href="index.css" />
   <link rel="shortcut icon" href="./assets/favicon.ico" type="image/x-icon" />
 </head>
 
 <body>
-  <div class="container">
+  <div class="lights"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+
+  <div class="greeting">
+    <h1 class="greeting-lead">Happy birthday to</h1>
+    <h2 class="greeting-name" id="name">You</h2>
+  </div>
+
+  <div class="container" id="cake" role="button" tabindex="0" aria-label="Birthday cake with a lit candle">
+    <div class="cake-glow"></div>
     <div class="cake-wrapper">
-      <h1 class="wish-text">Happy Birthday!</h1>
       <div class="cake">
         <div class="tier tier-3">
           <div class="filling"></div>
@@ -52,9 +60,10 @@
           </div>
         </div>
         <div class="candles">
-          <div class="candle">
+          <div class="candle" id="candle">
             <div class="flame">
               <div class="flame-in"></div>
+              <div class="smoke"></div>
             </div>
           </div>
         </div>
@@ -62,6 +71,11 @@
       <div class="plate"></div>
     </div>
   </div>
+  <p class="hint" id="hint">Make a wish, then tap the candle</p>
+
+  <div class="balloon"><div class="balloon-string"></div></div>
+
+  <script src="../common/playground.js"></script>
   <script src="index.js"></script>
 </body>
 

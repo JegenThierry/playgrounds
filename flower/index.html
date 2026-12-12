@@ -4,44 +4,94 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
   <title>The Rose</title>
+  <link rel="stylesheet" href="../common/playground.css" />
   <link rel="stylesheet" href="index.css" />
   <link rel="shortcut icon" href="./assets/favicon.ico" type="image/x-icon" />
 </head>
 
-<body
-  class="flex flex-col h-screen w-screen justify-center items-center bg-radial from-rose-100 to-rose-300 overflow-hidden relative">
-  <div class="absolute top-1/6 text-center text-rose-900 z-50 animate-pulse">
-    <h1 class="text-xl font-light tracking-widest uppercase opacity-80">
-      A flower for
-    </h1>
-    <h2 class="text-3xl font-bold mt-1">You</h2>
+<body>
+
+  <div class="greeting">
+    <h1 class="greeting-lead">A flower for</h1>
+    <h2 class="greeting-name" id="name">You</h2>
   </div>
 
-  <div class="flower-wrapper z-10 mt-24">
-    <div class="flower-glow"></div>
+  <button class="rose" id="rose" type="button" aria-label="A rose">
+    <span class="rose-glow"></span>
 
-    <div class="head">
-      <div class="petal p1"></div>
-      <div class="petal p2"></div>
-      <div class="petal p3"></div>
-      <div class="petal p4"></div>
-      <div class="petal p5"></div>
-      <div class="petal p6"></div>
-      <div class="petal p7"></div>
-      <div class="falling-petal"></div>
-    </div>
+    <svg class="rose-art" id="rose-art" viewBox="0 0 200 400" aria-hidden="true">
+      <defs>
+        <linearGradient id="petal-deep" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#c8204f" />
+          <stop offset="1" stop-color="#8c0e33" />
+        </linearGradient>
+        <linearGradient id="petal-side" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#e5486f" />
+          <stop offset="1" stop-color="#a8143c" />
+        </linearGradient>
+        <radialGradient id="petal-front" cx="0.5" cy="0.15" r="0.9">
+          <stop offset="0" stop-color="#ff9ab2" />
+          <stop offset="0.45" stop-color="#e5486f" />
+          <stop offset="1" stop-color="#b81a43" />
+        </radialGradient>
+        <radialGradient id="petal-heart" cx="0.45" cy="0.3" r="0.8">
+          <stop offset="0" stop-color="#e8506f" />
+          <stop offset="1" stop-color="#9c1038" />
+        </radialGradient>
+        <linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#86b552" />
+          <stop offset="1" stop-color="#4c7622" />
+        </linearGradient>
+        <linearGradient id="stem" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#4c7622" />
+          <stop offset="0.5" stop-color="#6f9c3c" />
+          <stop offset="1" stop-color="#4c7622" />
+        </linearGradient>
+      </defs>
 
-    <div class="stem">
-      <div class="leaf left"></div>
-      <div class="leaf right"></div>
-    </div>
-  </div>
+      <g class="plant">
+        <path d="M100 150 C 97 200 104 260 100 398" fill="none" stroke="url(#stem)" stroke-width="7"
+          stroke-linecap="round" />
+        <path d="M102 196 l7 -4 l-6 8 Z" fill="#4c7622" />
+        <path d="M98 240 l-7 -3 l6 7 Z" fill="#4c7622" />
+        <path d="M102 292 l7 -3 l-6 8 Z" fill="#4c7622" />
 
-  <div
-    class="absolute z-0 w-full h-full pointer-events-none opacity-30 mix-blend-overlay bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGNpcmNsZSBjeD0iMiIgY3k9IjIiIHI9IjIiIGZpbGw9IiNmZmYiLz48L3N2Zz4=')]">
-  </div>
+        <path d="M99 226 C 80 210 60 212 48 226 C 64 240 84 240 99 226 Z" fill="url(#leaf)" />
+        <path d="M97 226 C 82 222 66 222 54 226" fill="none" stroke="#ffffff" stroke-opacity="0.35"
+          stroke-width="1.5" stroke-linecap="round" />
+        <path d="M101 268 C 120 252 140 254 152 266 C 136 280 116 280 101 268 Z" fill="url(#leaf)" />
+        <path d="M103 268 C 118 264 134 264 146 266" fill="none" stroke="#ffffff" stroke-opacity="0.35"
+          stroke-width="1.5" stroke-linecap="round" />
+
+        <g class="bloom">
+          <path d="M50 94 C 48 62 72 42 92 50 C 96 45 104 45 108 50 C 128 42 152 62 150 94 C 130 82 70 82 50 94 Z"
+            fill="url(#petal-deep)" />
+          <path d="M70 88 C 70 60 130 60 130 88 C 130 108 114 122 100 122 C 86 122 70 108 70 88 Z"
+            fill="url(#petal-heart)" />
+          <path d="M76 90 C 78 72 90 64 102 66 C 90 72 86 84 88 100 Z" fill="#d8345f" fill-opacity="0.8" />
+          <path d="M124 90 C 122 74 112 66 102 66 C 112 74 114 86 110 100 Z" fill="#a8143c" fill-opacity="0.6" />
+          <path d="M100 96 C 90 96 88 82 98 78 C 108 74 114 84 108 90 C 104 94 98 90 101 85" fill="none"
+            stroke="#7d0c2d" stroke-opacity="0.45" stroke-width="2.5" stroke-linecap="round" />
+          <path d="M50 94 C 44 122 66 150 98 154 C 82 138 74 112 80 88 C 68 86 58 88 50 94 Z"
+            fill="url(#petal-side)" />
+          <path d="M150 94 C 156 122 134 150 102 154 C 118 138 126 112 120 88 C 132 86 142 88 150 94 Z"
+            fill="url(#petal-side)" />
+          <path
+            d="M66 98 C 64 130 84 152 100 155 C 116 152 136 130 134 98 C 122 110 112 114 100 114 C 88 114 78 110 66 98 Z"
+            fill="url(#petal-front)" />
+          <path
+            d="M100 150 C 88 152 76 160 68 172 C 82 166 92 162 100 160 C 108 162 118 166 132 172 C 124 160 112 152 100 150 Z"
+            fill="url(#leaf)" />
+        </g>
+      </g>
+    </svg>
+  </button>
+
+  <p class="hint" id="hint">Tap the rose</p>
+
+  <script src="../common/playground.js"></script>
+  <script src="index.js"></script>
 </body>
 
 </html>

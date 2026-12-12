@@ -1,3 +1,9 @@
+playground.personalize(name => `Happy Easter, ${name}! 🐣`);
+
+const lead = document.getElementById('lead');
+const hint = document.getElementById('hint');
+const LEAD_BEFORE = lead.textContent;
+const LEAD_AFTER = 'Happy Easter to';
 
 const MAX = 10;
 let taps = 0, done = false, cooldown = false;
@@ -15,7 +21,6 @@ const HINTS = [
   '…',
 ];
 
-/* Build progress dots */
 const progressEl = document.getElementById('progress');
 for (let i = 0; i < MAX; i++) {
   const d = document.createElement('div');
@@ -24,12 +29,15 @@ for (let i = 0; i < MAX; i++) {
   progressEl.appendChild(d);
 }
 
-/* Egg element */
 const egg = document.getElementById('egg');
+let canReplay = false;
 
-/* Single pointer handler (works for mouse & touch) */
 egg.addEventListener('pointerdown', function (e) {
   e.preventDefault();
+  if (done) {
+    if (canReplay) reset();
+    return;
+  }
   handleTap();
 });
 
@@ -40,24 +48,15 @@ function handleTap() {
 
   taps++;
 
-  /* Light dot */
   document.getElementById('pdot-' + (taps - 1))?.classList.add('lit');
 
-  /* Show crack */
   const crack = document.getElementById('c' + taps);
-  if (crack) {
-    crack.classList.remove('show');
-    void crack.getBoundingClientRect();
-    crack.classList.add('show');
-  }
+  if (crack) playground.restartAnimation(crack, 'show');
 
-  /* Shake */
-  egg.classList.remove('wiggling', 'shake');
-  void egg.getBoundingClientRect();
-  egg.classList.add('shake');
+  egg.classList.remove('wiggling');
+  playground.restartAnimation(egg, 'shake');
 
-  /* Update hint */
-  document.getElementById('hint').textContent = HINTS[taps - 1] ?? '';
+  hint.textContent = HINTS[taps - 1] ?? '';
 
   if (taps >= MAX) {
     done = true;
@@ -73,20 +72,32 @@ function handleTap() {
 function breakEgg() {
   egg.classList.remove('wiggling', 'shake');
   egg.classList.add('broken');
-  document.getElementById('hint').textContent = '🌸';
+  document.body.classList.add('hatched');
+  hint.textContent = '';
 
   setTimeout(() => {
-    document.getElementById('result').classList.add('show');
+    lead.textContent = LEAD_AFTER;
+
+    const message = document.createElement('span');
+    message.textContent = 'Wishing you joy, love & chocolate 🍫';
+    const again = document.createElement('span');
+    again.className = 'hint-sub';
+    again.textContent = 'Tap the chick for another egg';
+    hint.replaceChildren(message, again);
+
     startConfetti();
   }, 950);
+
+  setTimeout(() => { canReplay = true; }, 1600);
 }
 
 function reset() {
-  taps = 0; done = false; cooldown = false;
-  document.getElementById('result').classList.remove('show');
+  taps = 0; done = false; cooldown = false; canReplay = false;
   stopConfetti();
 
   egg.classList.remove('broken', 'shake');
+  document.body.classList.remove('hatched');
+  lead.textContent = LEAD_BEFORE;
 
   for (let i = 1; i <= MAX; i++) {
     const c = document.getElementById('c' + i);
@@ -96,12 +107,10 @@ function reset() {
     document.getElementById('pdot-' + i)?.classList.remove('lit');
   }
 
-  document.getElementById('hint').textContent = HINTS[0];
-  void egg.getBoundingClientRect();
-  egg.classList.add('wiggling');
+  hint.textContent = HINTS[0];
+  playground.restartAnimation(egg, 'wiggling');
 }
 
-/* ---- Floating background decorations ---- */
 (function spawnFloaties() {
   const emojis = ['🌸', '🌷', '🌼', '🌺', '⭐', '🦋', '🌿'];
   const pastels = ['#f8bbd0', '#fff9c4', '#dcedc8', '#b3e5fc', '#e1bee7', '#ffe0b2'];
@@ -127,7 +136,6 @@ function reset() {
   }
 })();
 
-/* ---- Confetti ---- */
 const canvas = document.getElementById('confetti-canvas');
 const ctx = canvas.getContext('2d');
 let particles = [], running = false, raf, spawnTick = 0;

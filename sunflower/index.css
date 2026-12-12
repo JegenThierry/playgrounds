@@ -9,10 +9,14 @@
   --stem-dark: #4a631e;
   --sun-color: #fff4b8;
   --sun-glow: rgba(255, 230, 120, 0.6);
+  --text-color: oklch(41.4% 0.112 45.904);
 }
 
-html {
-  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+body {
+  background: linear-gradient(to bottom in oklab,
+      oklch(82.8% 0.111 230.318) 0%,
+      oklch(95.1% 0.026 236.824) 50%,
+      oklch(96.2% 0.059 95.617) 100%);
 }
 
 @keyframes sway {
@@ -111,7 +115,6 @@ html {
   }
 }
 
-/* Sun in the sky */
 .sun {
   position: absolute;
   top: 8%;
@@ -124,7 +127,6 @@ html {
   z-index: 1;
 }
 
-/* Distant field at the bottom */
 .field {
   position: absolute;
   bottom: 0;
@@ -161,7 +163,6 @@ html {
   animation: glow-pulse 4s infinite;
 }
 
-/* Stem and leaves */
 .stem {
   position: absolute;
   bottom: 0;
@@ -198,7 +199,6 @@ html {
   transform: rotate(195deg);
 }
 
-/* Flower head */
 .head {
   position: absolute;
   top: 0;
@@ -210,7 +210,6 @@ html {
   animation: bloom-pulse 4s ease-in-out infinite;
 }
 
-/* Two rings of petals, offset for fullness */
 .petal-ring {
   position: absolute;
   top: 50%;
@@ -243,7 +242,6 @@ html {
   top: -80px;
 }
 
-/* 12 petals per ring at 30deg increments */
 .petal-ring .petal:nth-child(1) {
   transform: rotate(0deg);
 }
@@ -292,7 +290,6 @@ html {
   transform: rotate(330deg);
 }
 
-/* Front ring petals: slightly smaller, offset by 15deg, sit on top */
 .petal-ring.front .petal {
   width: 24px;
   height: 70px;
@@ -349,7 +346,6 @@ html {
   transform: rotate(345deg);
 }
 
-/* Brown center with seed pattern */
 .center {
   position: absolute;
   top: 50%;
@@ -369,7 +365,6 @@ html {
   overflow: hidden;
 }
 
-/* Seed texture using repeating radial pattern */
 .seeds {
   position: absolute;
   inset: 0;
@@ -387,7 +382,6 @@ html {
   opacity: 0.9;
 }
 
-/* A friendly bee buzzing around */
 .bee {
   position: absolute;
   width: 18px;
@@ -403,4 +397,133 @@ html {
   animation: bee-fly 9s ease-in-out infinite;
   z-index: 50;
   filter: drop-shadow(1px 1px 2px rgba(0, 0, 0, 0.3));
+}
+
+.sunflower-wrapper {
+  z-index: 10;
+  margin-top: 6rem;
+  transition: rotate 1.4s cubic-bezier(0.34, 1.3, 0.64, 1);
+}
+
+.head {
+  transition: filter 1s ease;
+}
+
+.flower-glow {
+  transition: scale 1.2s ease;
+}
+
+.sunny .sunflower-wrapper {
+  rotate: 6deg;
+}
+
+.sunny .head {
+  filter: brightness(1.08) saturate(1.1);
+}
+
+.sunny .flower-glow {
+  scale: 1.3;
+}
+
+.sun.beam {
+  animation: sun-pulse 4s ease-in-out infinite, beam 0.8s ease-out;
+}
+
+@keyframes beam {
+  35% {
+    scale: 1.2;
+  }
+}
+
+.bee::before {
+  content: "";
+  position: absolute;
+  inset: -14px;
+}
+
+.bee.boop {
+  animation: bee-fly 9s ease-in-out infinite, boop 0.6s ease-out;
+}
+
+@keyframes boop {
+  45% {
+    scale: 1.7;
+  }
+}
+
+.heart {
+  position: fixed;
+  z-index: 60;
+  width: 16px;
+  height: 14px;
+  pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 21'%3E%3Cpath d='M12 21C5 15 0 11 0 6.5 0 3 2.7 0 6.2 0 8.6 0 10.8 1.4 12 3.5 13.2 1.4 15.4 0 17.8 0 21.3 0 24 3 24 6.5 24 11 19 15 12 21Z' fill='%23f2789a'/%3E%3C/svg%3E") center / contain no-repeat;
+  animation: heart-float 1.6s ease-out forwards;
+}
+
+@keyframes heart-float {
+  0% {
+    opacity: 0;
+    transform: translateY(0) scale(0.5);
+  }
+
+  20% {
+    opacity: 1;
+    transform: translateY(-10px) scale(1.1);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateY(-70px) scale(0.9);
+  }
+}
+
+.rays {
+  --sun-x: calc(100% - 10% - 45px);
+  --sun-y: calc(8% + 45px);
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.rays::before {
+  content: "";
+  position: absolute;
+  left: var(--sun-x);
+  top: var(--sun-y);
+  width: 260vmax;
+  height: 260vmax;
+  translate: -50% -50%;
+  background: repeating-conic-gradient(from 0deg,
+      rgba(255, 255, 255, 0.15) 0deg 5deg,
+      transparent 5deg 15deg);
+  mask-image: radial-gradient(circle, #000 0%, rgba(0, 0, 0, 0.5) 18%, transparent 45%);
+  -webkit-mask-image: radial-gradient(circle, #000 0%, rgba(0, 0, 0, 0.5) 18%, transparent 45%);
+  animation: rays-turn 180s linear infinite;
+}
+
+@keyframes rays-turn {
+  to {
+    rotate: 360deg;
+  }
+}
+
+.sunny .rays::before {
+  filter: brightness(1.15);
+}
+
+@media (max-width: 480px) {
+  .sun {
+    top: 4%;
+    right: 7%;
+    width: 64px;
+    height: 64px;
+  }
+
+  .rays {
+    --sun-x: calc(100% - 7% - 32px);
+    --sun-y: calc(4% + 32px);
+  }
 }

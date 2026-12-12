@@ -5,29 +5,52 @@
   --color-sky-blue: #bde0fe;
   --color-soft-blue: #a2d2ff;
   --white-sheen: rgba(255, 255, 255, 0.8);
+  --text-color: oklch(40.8% 0.153 2.432);
 }
 
 * {
-  box-sizing: border-box;
   position: relative;
-  margin: 0;
-  padding: 0;
 }
 
 body {
-  height: 100vh;
-  width: 100vw;
-  overflow: hidden;
   background: radial-gradient(circle at 100%, rgba(255, 200, 221, 1) 0%, rgba(205, 180, 219, 1) 100%);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
 .container {
-  width: 25rem;
+  width: min(25rem, 100vw);
   height: 25rem;
+  margin-top: 4rem;
+  z-index: 10;
+  cursor: pointer;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.cake-glow {
+  position: absolute;
+  left: 50%;
+  top: 30%;
+  width: 18rem;
+  height: 18rem;
+  translate: -50% -50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.45) 0%, transparent 70%);
+  filter: blur(10px);
+  animation: glow-pulse 4s ease-in-out infinite;
+  transition: opacity 1s ease;
+}
+
+@keyframes glow-pulse {
+
+  0%,
+  100% {
+    opacity: 0.6;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 0.85;
+    transform: scale(1.1);
+  }
 }
 
 .cake-wrapper {
@@ -39,17 +62,6 @@ body {
   align-items: center;
   justify-content: center;
   animation: float 5s ease-in-out infinite;
-}
-
-.wish-text {
-  position: absolute;
-  top: -2.5rem;
-  width: 100%;
-  text-align: center;
-  color: white;
-  font-size: 2rem;
-  text-shadow: 0.125rem 0.125rem 0.625rem rgba(0, 0, 0, 0.1);
-  z-index: 10;
 }
 
 .cake {
@@ -177,5 +189,170 @@ body {
   100% {
     transform: rotate(45deg) scale(1.1);
     opacity: 1;
+  }
+}
+
+.flame-in {
+  transition: transform 0.4s ease, opacity 0.3s ease;
+}
+
+.out .flame-in {
+  animation: none;
+  transform: rotate(45deg) scale(0);
+  opacity: 0;
+}
+
+.out .cake-glow {
+  opacity: 0.3;
+}
+
+.smoke {
+  position: absolute;
+  left: 0.1rem;
+  bottom: 1.2rem;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.8);
+  filter: blur(1px);
+  opacity: 0;
+}
+
+.out .smoke {
+  animation: smoke-rise 1.6s ease-out forwards;
+}
+
+@keyframes smoke-rise {
+  0% {
+    opacity: 0;
+    transform: translateY(0) scale(1);
+  }
+
+  20% {
+    opacity: 0.8;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(-0.4rem, -3rem) scale(3);
+  }
+}
+
+.balloon {
+  position: absolute;
+  left: 24%;
+  bottom: -6rem;
+  z-index: 5;
+  width: 2.1rem;
+  height: 2.6rem;
+  border-radius: 50% 50% 48% 48% / 55% 55% 45% 45%;
+  background: radial-gradient(circle at 35% 30%, #ffffff 0%, var(--color-lavender) 35%, #b294cc 100%);
+  box-shadow: inset -4px -6px 10px rgba(0, 0, 0, 0.08), 2px 2px 5px rgba(0, 0, 0, 0.08);
+  pointer-events: none;
+  animation:
+    balloon-rise 22s linear 1.5s infinite,
+    balloon-sway 4s ease-in-out infinite alternate;
+}
+
+.balloon::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -0.25rem;
+  translate: -50% 0;
+  border-left: 0.2rem solid transparent;
+  border-right: 0.2rem solid transparent;
+  border-bottom: 0.3rem solid #b294cc;
+}
+
+.balloon-string {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  width: 1px;
+  height: 3.5rem;
+  background: linear-gradient(to bottom, rgba(120, 90, 140, 0.45), transparent);
+}
+
+@keyframes balloon-rise {
+  0% {
+    translate: 0 0;
+    opacity: 0;
+  }
+
+  8% {
+    opacity: 0.9;
+  }
+
+  85% {
+    opacity: 0.9;
+  }
+
+  100% {
+    translate: 3rem calc(-100vh - 10rem);
+    opacity: 0;
+  }
+}
+
+@keyframes balloon-sway {
+  from {
+    rotate: -6deg;
+  }
+
+  to {
+    rotate: 6deg;
+  }
+}
+
+.lights {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.lights span {
+  position: absolute;
+  width: var(--size, 10vmin);
+  height: var(--size, 10vmin);
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--tint, rgba(255, 255, 255, 0.7)) 0%, transparent 70%);
+  filter: blur(var(--blur, 4px));
+  opacity: 0.35;
+  animation: twinkle var(--speed, 6s) ease-in-out infinite alternate;
+}
+
+.lights span:nth-child(1) { top: 8%;  left: 10%; --size: 14vmin; --speed: 7s; }
+
+.lights span:nth-child(2) { top: 22%; left: 78%; --size: 9vmin;  --speed: 5s; --tint: rgba(255, 236, 190, 0.8); }
+
+.lights span:nth-child(3) { top: 58%; left: 6%;  --size: 18vmin; --speed: 9s; --blur: 8px; }
+
+.lights span:nth-child(4) { top: 72%; left: 70%; --size: 12vmin; --speed: 6s; --tint: rgba(255, 210, 230, 0.8); }
+
+.lights span:nth-child(5) { top: 40%; left: 88%; --size: 6vmin;  --speed: 4s; }
+
+.lights span:nth-child(6) { top: 84%; left: 26%; --size: 8vmin;  --speed: 5.5s; --tint: rgba(255, 236, 190, 0.8); }
+
+.lights span:nth-child(7) { top: 4%;  left: 52%; --size: 7vmin;  --speed: 6.5s; --tint: rgba(230, 215, 255, 0.8); }
+
+.lights span:nth-child(8) { top: 46%; left: 18%; --size: 5vmin;  --speed: 4.5s; --tint: rgba(255, 236, 190, 0.8); }
+
+.lights span:nth-child(9) { top: 62%; left: 92%; --size: 16vmin; --speed: 8s; --blur: 8px; --tint: rgba(230, 215, 255, 0.8); }
+
+.lights span:nth-child(even) {
+  animation-delay: -3s;
+}
+
+@keyframes twinkle {
+  from {
+    opacity: 0.2;
+    scale: 0.9;
+  }
+
+  to {
+    opacity: 0.6;
+    scale: 1.05;
   }
 }

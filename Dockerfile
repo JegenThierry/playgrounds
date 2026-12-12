@@ -1,5 +1,6 @@
 FROM nginx:stable-alpine
 
+COPY common/ /srv/common/
 COPY birthday/ /srv/birthday/
 COPY easter/ /srv/easter/
 COPY flower/ /srv/flower/
