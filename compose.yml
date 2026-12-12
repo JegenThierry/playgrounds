@@ -33,6 +33,10 @@ services:
       - "traefik.http.routers.playgrounds-sunflower.rule=Host(`sunflower.thierry.beer`)"
       - "traefik.http.routers.playgrounds-sunflower.service=playgrounds"
 
+      # 5. Christmas Router
+      - "traefik.http.routers.playgrounds-christmas.rule=Host(`xmas.thierry.beer`)"
+      - "traefik.http.routers.playgrounds-christmas.service=playgrounds"
+
 networks:
   traefik-network:
     external: true

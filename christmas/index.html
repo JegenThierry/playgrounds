@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>A present for you 🎁</title>
+  <link rel="stylesheet" href="../common/playground.css" />
+  <link rel="stylesheet" href="index.css" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%81%3C/text%3E%3C/svg%3E" />
+</head>
+
+<body>
+  <div class="snow" id="snow" aria-hidden="true"></div>
+
+  <svg class="hills" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true">
+    <path class="hill-back" d="M0 90 C 180 40 360 40 540 80 C 720 120 900 130 1080 90 C 1260 50 1350 50 1440 70 V220 H0 Z" />
+    <path class="hill-front" d="M0 150 C 200 110 400 120 600 150 C 800 180 1000 175 1200 140 C 1320 120 1390 120 1440 130 V220 H0 Z" />
+  </svg>
+
+  <div class="greeting">
+    <h1 class="greeting-lead" id="lead">A present for</h1>
+    <h2 class="greeting-name" id="name">You</h2>
+  </div>
+
+  <div class="content">
+    <div class="present-glow"></div>
+
+    <div class="present wiggling" id="present" role="button" tabindex="0" aria-label="A wrapped present">
+      <div class="voucher" id="voucher">
+        <span class="voucher-label">Voucher</span>
+        <span class="voucher-gift" id="gift">A big warm hug</span>
+        <span class="voucher-from" id="from" hidden></span>
+      </div>
+
+      <div class="box">
+        <span class="ribbon"></span>
+      </div>
+
+      <div class="lid">
+        <span class="ribbon"></span>
+      </div>
+
+      <div class="bow">
+        <span class="loop left"></span>
+        <span class="loop right"></span>
+        <span class="tail left"></span>
+        <span class="tail right"></span>
+        <span class="knot"></span>
+      </div>
+    </div>
+  </div>
+
+  <p class="hint" id="hint">Tap the present</p>
+
+  <script src="../common/playground.js"></script>
+  <script src="snow.js"></script>
+  <script src="voucher.js"></script>
+  <script src="index.js"></script>
+</body>
+
+</html>

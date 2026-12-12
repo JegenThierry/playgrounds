@@ -1,0 +1,96 @@
+body {
+  overflow-y: auto;
+}
+
+.wrap-form {
+  position: relative;
+  z-index: 10;
+  width: min(340px, 90vw);
+  padding: 1.75rem 1.5rem;
+  border-radius: 14px;
+  background: rgba(255, 250, 240, 0.12);
+  box-shadow: 0 8px 30px rgba(20, 10, 40, 0.25);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  color: var(--text-color);
+}
+
+.wrap-form h1 {
+  margin-bottom: 1.25rem;
+  text-align: center;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+label span {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-size: 0.75rem;
+  font-weight: 300;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+
+input {
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  border: 0;
+  border-radius: 8px;
+  background: #fffaf0;
+  color: var(--card-ink);
+  font: inherit;
+  font-size: 1rem;
+}
+
+input:focus {
+  outline: 2px solid var(--ribbon-color);
+  outline-offset: 1px;
+}
+
+button,
+.actions a {
+  padding: 0.6rem 1rem;
+  border-radius: 8px;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+}
+
+.primary {
+  margin-top: 0.4rem;
+  background: var(--box-color);
+  color: #fff;
+}
+
+.primary:hover {
+  background: var(--box-light);
+}
+
+.result {
+  margin-top: 1.25rem;
+}
+
+.result input {
+  font-size: 0.8rem;
+}
+
+.actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.actions>* {
+  flex: 1;
+  background: rgba(255, 250, 240, 0.18);
+  color: var(--text-color);
+}
+
+.actions>*:hover {
+  background: rgba(255, 250, 240, 0.28);
+}

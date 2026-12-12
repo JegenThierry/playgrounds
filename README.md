@@ -7,11 +7,12 @@ A collection of small webpages. All sites are orchestrated from a single root `d
 | Project            | Description                                                | Preview URL                    |
 | ------------------ | ---------------------------------------------------------- | ------------------------------ |
 | Birthday 🎂        | A personalized Birthday site.                              | https://birthday.thierry.beer  |
+| Christmas 🎁       | Unwrap a present and find a personal voucher inside.       | https://xmas.thierry.beer      |
 | Easter 🐰          | Easter website wishing you a happy easter.                 | https://easter.thierry.beer    |
 | Flower 🌸          | A flower for your loved ones.                              | https://flower.thierry.beer    |
 | Sunflower 🌻       | A little sunshine for someone who could use it.            | https://sunflower.thierry.beer |
 
-All four sites are served by a single nginx image (`playgrounds`) that bakes in
+All five sites are served by a single nginx image (`playgrounds`) that bakes in
 every site directory. The image is built by GitHub Actions on every merge to
 `main` and published to GitHub Container Registry; the server never builds
 anything, it just pulls the image and runs it.
@@ -71,6 +72,13 @@ docker compose pull && docker compose up -d
 ```bash
 docker compose logs -f
 ```
+
+### Christmas vouchers
+
+Open `https://xmas.thierry.beer/create.html`, fill in who it is for, the gift
+and who it is from, and share the generated link. The gift and sender are
+base64-encoded in the `v` parameter so the surprise isn't readable in the link;
+this hides it, it doesn't secure it.
 
 ### Reverse Proxy
 
