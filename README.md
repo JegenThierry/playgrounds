@@ -29,21 +29,6 @@ anything, it just pulls the image and runs it.
 - DNS records for `birthday.thierry.beer`, `easter.thierry.beer`,
   `flower.thierry.beer`, and `sunflower.thierry.beer` pointing at the server.
 
-### Publishing
-
-Merging to `main` triggers the `Build and publish image` workflow, which builds
-`linux/amd64` and pushes it to `ghcr.io/jegenthierry/playgrounds`, tagged
-`latest` and `sha-<full-commit-sha>`.
-
-The package is private by default. Either make it public (package settings →
-change visibility) or log in once on the server:
-
-```bash
-echo "$CR_PAT" | docker login ghcr.io -u JegenThierry --password-stdin
-```
-
-with a classic PAT carrying the `read:packages` scope.
-
 ### Deploying
 
 On the server, in the repository directory:
