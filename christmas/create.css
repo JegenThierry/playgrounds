@@ -85,12 +85,12 @@ button,
   margin-top: 0.5rem;
 }
 
-.actions>* {
+.actions > * {
   flex: 1;
   background: rgba(255, 250, 240, 0.18);
   color: var(--text-color);
 }
 
-.actions>*:hover {
+.actions > *:hover {
   background: rgba(255, 250, 240, 0.28);
 }

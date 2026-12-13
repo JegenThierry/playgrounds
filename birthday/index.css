@@ -13,7 +13,11 @@
 }
 
 body {
-  background: radial-gradient(circle at 100%, rgba(255, 200, 221, 1) 0%, rgba(205, 180, 219, 1) 100%);
+  background: radial-gradient(
+    circle at 100%,
+    rgba(255, 200, 221, 1) 0%,
+    rgba(205, 180, 219, 1) 100%
+  );
 }
 
 .container {
@@ -33,14 +37,17 @@ body {
   width: 18rem;
   height: 18rem;
   translate: -50% -50%;
-  background: radial-gradient(circle, rgba(255, 255, 255, 0.45) 0%, transparent 70%);
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.45) 0%,
+    transparent 70%
+  );
   filter: blur(10px);
   animation: glow-pulse 4s ease-in-out infinite;
   transition: opacity 1s ease;
 }
 
 @keyframes glow-pulse {
-
   0%,
   100% {
     opacity: 0.6;
@@ -74,7 +81,9 @@ body {
 .tier {
   position: absolute;
   border-radius: 0.75rem 0.75rem 0.5rem 0.5rem;
-  box-shadow: inset -0.9375rem 0 1.25rem rgba(0, 0, 0, 0.05), 0 0.625rem 1.25rem rgba(0, 0, 0, 0.05);
+  box-shadow:
+    inset -0.9375rem 0 1.25rem rgba(0, 0, 0, 0.05),
+    0 0.625rem 1.25rem rgba(0, 0, 0, 0.05);
   overflow: hidden;
 }
 
@@ -169,7 +178,6 @@ body {
 }
 
 @keyframes float {
-
   0%,
   100% {
     transform: translateY(0);
@@ -193,7 +201,9 @@ body {
 }
 
 .flame-in {
-  transition: transform 0.4s ease, opacity 0.3s ease;
+  transition:
+    transform 0.4s ease,
+    opacity 0.3s ease;
 }
 
 .out .flame-in {
@@ -246,8 +256,15 @@ body {
   width: 2.1rem;
   height: 2.6rem;
   border-radius: 50% 50% 48% 48% / 55% 55% 45% 45%;
-  background: radial-gradient(circle at 35% 30%, #ffffff 0%, var(--color-lavender) 35%, #b294cc 100%);
-  box-shadow: inset -4px -6px 10px rgba(0, 0, 0, 0.08), 2px 2px 5px rgba(0, 0, 0, 0.08);
+  background: radial-gradient(
+    circle at 35% 30%,
+    #ffffff 0%,
+    var(--color-lavender) 35%,
+    #b294cc 100%
+  );
+  box-shadow:
+    inset -4px -6px 10px rgba(0, 0, 0, 0.08),
+    2px 2px 5px rgba(0, 0, 0, 0.08);
   pointer-events: none;
   animation:
     balloon-rise 22s linear 1.5s infinite,
@@ -317,29 +334,86 @@ body {
   width: var(--size, 10vmin);
   height: var(--size, 10vmin);
   border-radius: 50%;
-  background: radial-gradient(circle, var(--tint, rgba(255, 255, 255, 0.7)) 0%, transparent 70%);
+  background: radial-gradient(
+    circle,
+    var(--tint, rgba(255, 255, 255, 0.7)) 0%,
+    transparent 70%
+  );
   filter: blur(var(--blur, 4px));
   opacity: 0.35;
   animation: twinkle var(--speed, 6s) ease-in-out infinite alternate;
 }
 
-.lights span:nth-child(1) { top: 8%;  left: 10%; --size: 14vmin; --speed: 7s; }
+.lights span:nth-child(1) {
+  top: 8%;
+  left: 10%;
+  --size: 14vmin;
+  --speed: 7s;
+}
 
-.lights span:nth-child(2) { top: 22%; left: 78%; --size: 9vmin;  --speed: 5s; --tint: rgba(255, 236, 190, 0.8); }
+.lights span:nth-child(2) {
+  top: 22%;
+  left: 78%;
+  --size: 9vmin;
+  --speed: 5s;
+  --tint: rgba(255, 236, 190, 0.8);
+}
 
-.lights span:nth-child(3) { top: 58%; left: 6%;  --size: 18vmin; --speed: 9s; --blur: 8px; }
+.lights span:nth-child(3) {
+  top: 58%;
+  left: 6%;
+  --size: 18vmin;
+  --speed: 9s;
+  --blur: 8px;
+}
 
-.lights span:nth-child(4) { top: 72%; left: 70%; --size: 12vmin; --speed: 6s; --tint: rgba(255, 210, 230, 0.8); }
+.lights span:nth-child(4) {
+  top: 72%;
+  left: 70%;
+  --size: 12vmin;
+  --speed: 6s;
+  --tint: rgba(255, 210, 230, 0.8);
+}
 
-.lights span:nth-child(5) { top: 40%; left: 88%; --size: 6vmin;  --speed: 4s; }
+.lights span:nth-child(5) {
+  top: 40%;
+  left: 88%;
+  --size: 6vmin;
+  --speed: 4s;
+}
 
-.lights span:nth-child(6) { top: 84%; left: 26%; --size: 8vmin;  --speed: 5.5s; --tint: rgba(255, 236, 190, 0.8); }
+.lights span:nth-child(6) {
+  top: 84%;
+  left: 26%;
+  --size: 8vmin;
+  --speed: 5.5s;
+  --tint: rgba(255, 236, 190, 0.8);
+}
 
-.lights span:nth-child(7) { top: 4%;  left: 52%; --size: 7vmin;  --speed: 6.5s; --tint: rgba(230, 215, 255, 0.8); }
+.lights span:nth-child(7) {
+  top: 4%;
+  left: 52%;
+  --size: 7vmin;
+  --speed: 6.5s;
+  --tint: rgba(230, 215, 255, 0.8);
+}
 
-.lights span:nth-child(8) { top: 46%; left: 18%; --size: 5vmin;  --speed: 4.5s; --tint: rgba(255, 236, 190, 0.8); }
+.lights span:nth-child(8) {
+  top: 46%;
+  left: 18%;
+  --size: 5vmin;
+  --speed: 4.5s;
+  --tint: rgba(255, 236, 190, 0.8);
+}
 
-.lights span:nth-child(9) { top: 62%; left: 92%; --size: 16vmin; --speed: 8s; --blur: 8px; --tint: rgba(230, 215, 255, 0.8); }
+.lights span:nth-child(9) {
+  top: 62%;
+  left: 92%;
+  --size: 16vmin;
+  --speed: 8s;
+  --blur: 8px;
+  --tint: rgba(230, 215, 255, 0.8);
+}
 
 .lights span:nth-child(even) {
   animation-delay: -3s;

@@ -3,7 +3,12 @@
 }
 
 body {
-  background: radial-gradient(circle at 50% 50%, #d996a9 0%, #b46c8a 45%, #8a4868 100%);
+  background: radial-gradient(
+    circle at 50% 50%,
+    #d996a9 0%,
+    #b46c8a 45%,
+    #8a4868 100%
+  );
 }
 
 .rose {
@@ -30,16 +35,17 @@ body {
   width: 260%;
   aspect-ratio: 1;
   translate: -50% 0;
-  background: radial-gradient(circle,
-      rgba(255, 232, 225, 0.55) 0%,
-      rgba(240, 170, 185, 0.25) 35%,
-      transparent 65%);
+  background: radial-gradient(
+    circle,
+    rgba(255, 232, 225, 0.55) 0%,
+    rgba(240, 170, 185, 0.25) 35%,
+    transparent 65%
+  );
   filter: blur(10px);
   animation: glow-pulse 6s ease-in-out infinite;
 }
 
 @keyframes glow-pulse {
-
   0%,
   100% {
     opacity: 0.75;
@@ -59,7 +65,6 @@ body {
 }
 
 @keyframes sway {
-
   0%,
   100% {
     rotate: -1.5deg;
@@ -80,7 +85,6 @@ body {
 }
 
 @keyframes shiver {
-
   0%,
   100% {
     transform: rotate(0);

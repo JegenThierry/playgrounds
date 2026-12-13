@@ -1,56 +1,73 @@
 <!doctype html>
 <html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <title>Wrap a present</title>
+    <link rel="stylesheet" href="../common/playground.css" />
+    <link rel="stylesheet" href="index.css" />
+    <link rel="stylesheet" href="create.css" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%81%3C/text%3E%3C/svg%3E"
+    />
+  </head>
 
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="robots" content="noindex" />
-  <title>Wrap a present</title>
-  <link rel="stylesheet" href="../common/playground.css" />
-  <link rel="stylesheet" href="index.css" />
-  <link rel="stylesheet" href="create.css" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%81%3C/text%3E%3C/svg%3E" />
-</head>
+  <body>
+    <div class="snow" id="snow" aria-hidden="true"></div>
 
-<body>
-  <div class="snow" id="snow" aria-hidden="true"></div>
+    <svg
+      class="hills"
+      viewBox="0 0 1440 220"
+      preserveAspectRatio="none"
+      aria-hidden="true"
+    >
+      <path
+        class="hill-back"
+        d="M0 90 C 180 40 360 40 540 80 C 720 120 900 130 1080 90 C 1260 50 1350 50 1440 70 V220 H0 Z"
+      />
+      <path
+        class="hill-front"
+        d="M0 150 C 200 110 400 120 600 150 C 800 180 1000 175 1200 140 C 1320 120 1390 120 1440 130 V220 H0 Z"
+      />
+    </svg>
 
-  <svg class="hills" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true">
-    <path class="hill-back" d="M0 90 C 180 40 360 40 540 80 C 720 120 900 130 1080 90 C 1260 50 1350 50 1440 70 V220 H0 Z" />
-    <path class="hill-front" d="M0 150 C 200 110 400 120 600 150 C 800 180 1000 175 1200 140 C 1320 120 1390 120 1440 130 V220 H0 Z" />
-  </svg>
+    <main class="wrap-form">
+      <h1 class="greeting-lead">Wrap a present</h1>
 
-  <main class="wrap-form">
-    <h1 class="greeting-lead">Wrap a present</h1>
+      <form id="form" autocomplete="off">
+        <label>
+          <span>For</span>
+          <input name="to" maxlength="40" placeholder="Anna" required />
+        </label>
+        <label>
+          <span>Gift</span>
+          <input
+            name="gift"
+            maxlength="80"
+            placeholder="A dinner for two"
+            required
+          />
+        </label>
+        <label>
+          <span>From</span>
+          <input name="from" maxlength="40" placeholder="Thierry" />
+        </label>
+        <button class="primary" type="submit">Create link</button>
+      </form>
 
-    <form id="form" autocomplete="off">
-      <label>
-        <span>For</span>
-        <input name="to" maxlength="40" placeholder="Anna" required />
-      </label>
-      <label>
-        <span>Gift</span>
-        <input name="gift" maxlength="80" placeholder="A dinner for two" required />
-      </label>
-      <label>
-        <span>From</span>
-        <input name="from" maxlength="40" placeholder="Thierry" />
-      </label>
-      <button class="primary" type="submit">Create link</button>
-    </form>
-
-    <div class="result" id="result" hidden>
-      <input id="link" readonly aria-label="Link to share" />
-      <div class="actions">
-        <button type="button" id="copy">Copy</button>
-        <a id="preview" target="_blank" rel="noopener">Preview</a>
+      <div class="result" id="result" hidden>
+        <input id="link" readonly aria-label="Link to share" />
+        <div class="actions">
+          <button type="button" id="copy">Copy</button>
+          <a id="preview" target="_blank" rel="noopener">Preview</a>
+        </div>
       </div>
-    </div>
-  </main>
+    </main>
 
-  <script src="snow.js"></script>
-  <script src="voucher.js"></script>
-  <script src="create.js"></script>
-</body>
-
+    <script src="snow.js"></script>
+    <script src="voucher.js"></script>
+    <script src="create.js"></script>
+  </body>
 </html>
