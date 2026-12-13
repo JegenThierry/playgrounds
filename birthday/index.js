@@ -5,9 +5,9 @@ playground.personalize((name) => `Happy Birthday, ${name}`);
 
 function createConfettiPiece() {
   const piece = document.createElement("div");
-  const size = Math.floor(Math.random() * 10 + 5);
-  const color = COLORS[Math.floor(Math.random() * COLORS.length)];
-  const horizontalPosition = Math.random() * 100;
+  const size = Math.floor(playground.random(5, 15));
+  const color = playground.pick(COLORS);
+  const horizontalPosition = playground.random(0, 100);
 
   Object.assign(piece.style, {
     position: "fixed",
@@ -25,9 +25,9 @@ function createConfettiPiece() {
 }
 
 function animatePiece(piece) {
-  const duration = Math.random() * 3000 + 3000;
-  const drift = Math.random() * 200 - 100;
-  const rotation = Math.random() * 720;
+  const duration = playground.random(3000, 6000);
+  const drift = playground.random(-100, 100);
+  const rotation = playground.random(0, 720);
 
   const animation = piece.animate(
     [
@@ -39,7 +39,7 @@ function animatePiece(piece) {
     ],
     {
       duration: duration,
-      delay: Math.random() * 1500,
+      delay: playground.random(0, 1500),
       fill: "backwards",
     },
   );
@@ -74,10 +74,4 @@ function toggleCandle() {
   }
 }
 
-cake.addEventListener("click", toggleCandle);
-cake.addEventListener("keydown", (e) => {
-  if (e.key === "Enter" || e.key === " ") {
-    e.preventDefault();
-    toggleCandle();
-  }
-});
+playground.onActivate(cake, toggleCandle);

@@ -34,14 +34,17 @@ for (let i = 0; i < MAX; i++) {
 const egg = document.getElementById("egg");
 let canReplay = false;
 
-egg.addEventListener("pointerdown", function (e) {
-  e.preventDefault();
-  if (done) {
-    if (canReplay) reset();
-    return;
-  }
-  handleTap();
-});
+playground.onActivate(
+  egg,
+  () => {
+    if (done) {
+      if (canReplay) reset();
+      return;
+    }
+    handleTap();
+  },
+  "pointerdown",
+);
 
 function handleTap() {
   if (done || cooldown) return;
@@ -140,15 +143,15 @@ function reset() {
   for (let i = 0; i < 20; i++) {
     const el = document.createElement("div");
     el.className = "floatie";
-    const size = 14 + Math.random() * 26;
-    const left = Math.random() * 100;
-    const del = Math.random() * 12;
-    const dur = 7 + Math.random() * 9;
+    const size = playground.random(14, 40);
+    const left = playground.random(0, 100);
+    const del = playground.random(0, 12);
+    const dur = playground.random(7, 16);
 
     if (Math.random() < 0.45) {
-      el.style.cssText = `width:${size}px;height:${size}px;border-radius:50%;background:${pastels[Math.floor(Math.random() * pastels.length)]};left:${left}vw;bottom:-40px;animation:f-rise ${dur}s ${del}s linear infinite;`;
+      el.style.cssText = `width:${size}px;height:${size}px;border-radius:50%;background:${playground.pick(pastels)};left:${left}vw;bottom:-40px;animation:f-rise ${dur}s ${del}s linear infinite;`;
     } else {
-      el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+      el.textContent = playground.pick(emojis);
       el.style.cssText = `font-size:${size}px;left:${left}vw;bottom:-54px;animation:f-rise ${dur}s ${del}s linear infinite;`;
     }
     document.body.appendChild(el);
@@ -183,15 +186,15 @@ addEventListener("resize", resize);
 
 function mkParticle() {
   return {
-    x: Math.random() * canvas.width,
+    x: playground.random(0, canvas.width),
     y: -20,
-    vx: (Math.random() - 0.5) * 6,
-    vy: 2 + Math.random() * 4,
-    va: (Math.random() - 0.5) * 0.18,
-    a: Math.random() * Math.PI * 2,
-    w: 8 + Math.random() * 14,
-    h: 4 + Math.random() * 8,
-    color: COLS[Math.floor(Math.random() * COLS.length)],
+    vx: playground.random(-3, 3),
+    vy: playground.random(2, 6),
+    va: playground.random(-0.09, 0.09),
+    a: playground.random(0, Math.PI * 2),
+    w: playground.random(8, 22),
+    h: playground.random(4, 12),
+    color: playground.pick(COLS),
   };
 }
 

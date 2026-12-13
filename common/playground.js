@@ -17,4 +17,24 @@ const playground = {
     void element.offsetWidth;
     element.classList.add(className);
   },
+
+  random(min, max) {
+    return min + Math.random() * (max - min);
+  },
+
+  pick(items) {
+    return items[Math.floor(Math.random() * items.length)];
+  },
+
+  onActivate(element, handler, pointerEvent = "click") {
+    element.addEventListener(pointerEvent, (e) => {
+      e.preventDefault();
+      handler();
+    });
+    element.addEventListener("keydown", (e) => {
+      if (e.key !== "Enter" && e.key !== " ") return;
+      e.preventDefault();
+      handler();
+    });
+  },
 };

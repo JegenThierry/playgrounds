@@ -3,16 +3,16 @@
   for (let i = 0; i < 50; i++) {
     const flake = document.createElement("span");
     flake.className = "flake";
-    const size = 2 + Math.random() * 4;
-    const duration = 9 + Math.random() * 12;
+    const size = playground.random(2, 6);
+    const duration = playground.random(9, 21);
     flake.style.cssText = `
-      left:${Math.random() * 100}%;
+      left:${playground.random(0, 100)}%;
       width:${size}px;height:${size}px;
-      opacity:${0.35 + Math.random() * 0.5};
+      opacity:${playground.random(0.35, 0.85)};
       filter:blur(${size > 4.5 ? 1 : 0}px);
-      --drift:${(Math.random() - 0.5) * 80}px;
+      --drift:${playground.random(-40, 40)}px;
       animation-duration:${duration}s;
-      animation-delay:${-Math.random() * duration}s;`;
+      animation-delay:${-playground.random(0, duration)}s;`;
     snow.appendChild(flake);
   }
 })();

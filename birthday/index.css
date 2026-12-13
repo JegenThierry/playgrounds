@@ -31,33 +31,12 @@ body {
 }
 
 .cake-glow {
-  position: absolute;
-  left: 50%;
   top: 30%;
   width: 18rem;
   height: 18rem;
   translate: -50% -50%;
-  background: radial-gradient(
-    circle,
-    rgba(255, 255, 255, 0.45) 0%,
-    transparent 70%
-  );
   filter: blur(10px);
-  animation: glow-pulse 4s ease-in-out infinite;
   transition: opacity 1s ease;
-}
-
-@keyframes glow-pulse {
-  0%,
-  100% {
-    opacity: 0.6;
-    transform: scale(1);
-  }
-
-  50% {
-    opacity: 0.85;
-    transform: scale(1.1);
-  }
 }
 
 .cake-wrapper {

@@ -75,34 +75,14 @@ body {
 }
 
 .present-glow {
-  position: absolute;
+  --glow-color: rgba(255, 225, 160, 0.45);
+  --glow-max: 0.9;
   top: 40px;
-  left: 50%;
   width: 280px;
   height: 280px;
-  translate: -50% 0;
-  background: radial-gradient(
-    circle,
-    rgba(255, 225, 160, 0.45) 0%,
-    transparent 70%
-  );
   filter: blur(15px);
-  animation: glow-pulse 4s ease-in-out infinite;
   pointer-events: none;
   transition: scale 1.2s ease;
-}
-
-@keyframes glow-pulse {
-  0%,
-  100% {
-    opacity: 0.6;
-    transform: scale(1);
-  }
-
-  50% {
-    opacity: 0.9;
-    transform: scale(1.1);
-  }
 }
 
 .opened .present-glow {

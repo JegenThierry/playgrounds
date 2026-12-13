@@ -29,16 +29,7 @@ let taps = 0,
   cooldown = false,
   canReplay = false;
 
-present.addEventListener("pointerdown", (e) => {
-  e.preventDefault();
-  activate();
-});
-
-present.addEventListener("keydown", (e) => {
-  if (e.key !== "Enter" && e.key !== " ") return;
-  e.preventDefault();
-  activate();
-});
+playground.onActivate(present, activate, "pointerdown");
 
 function activate() {
   if (opened) {
@@ -121,15 +112,15 @@ function sparkle() {
   const y = rect.bottom - 130;
 
   for (let i = 0; i < 18; i++) {
-    const angle = (i / 18) * Math.PI * 2 + Math.random() * 0.3;
-    const dist = 70 + Math.random() * 70;
+    const angle = (i / 18) * Math.PI * 2 + playground.random(0, 0.3);
+    const dist = playground.random(70, 140);
     const s = document.createElement("span");
     s.className = "sparkle";
     s.style.left = `${x - 3}px`;
     s.style.top = `${y - 3}px`;
     s.style.setProperty("--dx", `${Math.cos(angle) * dist}px`);
     s.style.setProperty("--dy", `${Math.sin(angle) * dist - 30}px`);
-    s.style.animationDelay = `${Math.random() * 0.15}s`;
+    s.style.animationDelay = `${playground.random(0, 0.15)}s`;
     s.addEventListener("animationend", () => s.remove());
     document.body.appendChild(s);
   }

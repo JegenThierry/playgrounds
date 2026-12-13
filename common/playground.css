@@ -97,3 +97,29 @@ button {
   font-size: 0.75rem;
   opacity: 0.75;
 }
+
+.glow {
+  position: absolute;
+  left: 50%;
+  translate: -50% 0;
+  background: radial-gradient(
+    circle,
+    var(--glow-color, rgba(255, 255, 255, 0.45)) 0%,
+    transparent 70%
+  );
+  filter: blur(12px);
+  animation: glow-pulse var(--glow-duration, 4s) ease-in-out infinite;
+}
+
+@keyframes glow-pulse {
+  0%,
+  100% {
+    opacity: var(--glow-min, 0.6);
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: var(--glow-max, 0.85);
+    transform: scale(var(--glow-scale, 1.1));
+  }
+}

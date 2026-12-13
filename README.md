@@ -4,13 +4,13 @@ A collection of small webpages. All sites are orchestrated from a single root `d
 
 ## The Collection
 
-| Project            | Description                                                | Preview URL                    |
-| ------------------ | ---------------------------------------------------------- | ------------------------------ |
-| Birthday 🎂        | A personalized Birthday site.                              | https://birthday.thierry.beer  |
-| Christmas 🎁       | Unwrap a present and find a personal voucher inside.       | https://xmas.thierry.beer      |
-| Easter 🐰          | Easter website wishing you a happy easter.                 | https://easter.thierry.beer    |
-| Flower 🌸          | A flower for your loved ones.                              | https://flower.thierry.beer    |
-| Sunflower 🌻       | A little sunshine for someone who could use it.            | https://sunflower.thierry.beer |
+| Project      | Description                                          | Preview URL                    |
+| ------------ | ---------------------------------------------------- | ------------------------------ |
+| Birthday 🎂  | A personalized Birthday site.                        | https://birthday.thierry.beer  |
+| Christmas 🎁 | Unwrap a present and find a personal voucher inside. | https://xmas.thierry.beer      |
+| Easter 🐰    | Easter website wishing you a happy easter.           | https://easter.thierry.beer    |
+| Flower 🌸    | A flower for your loved ones.                        | https://flower.thierry.beer    |
+| Sunflower 🌻 | A little sunshine for someone who could use it.      | https://sunflower.thierry.beer |
 
 All five sites are served by a single nginx image (`playgrounds`) that bakes in
 every site directory. The image is built by GitHub Actions on every merge to

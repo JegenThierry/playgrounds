@@ -7,6 +7,7 @@
       content="width=device-width, initial-scale=1.0, user-scalable=no"
     />
     <title>Happy Easter! 🐣</title>
+    <link rel="stylesheet" href="../common/reset.css" />
     <link rel="stylesheet" href="../common/playground.css" />
     <link rel="stylesheet" href="index.css" />
     <link rel="shortcut icon" href="assets/favicon.ico" type="image/x-icon" />
@@ -37,9 +38,15 @@
     </div>
 
     <div class="content">
-      <div class="egg-glow"></div>
+      <div class="glow egg-glow"></div>
 
-      <div class="egg-wrap wiggling" id="egg">
+      <div
+        class="egg-wrap wiggling"
+        id="egg"
+        role="button"
+        tabindex="0"
+        aria-label="An Easter egg"
+      >
         <div class="shell-half shell-top">
           <svg
             class="shell-svg"

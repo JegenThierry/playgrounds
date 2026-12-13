@@ -8,27 +8,26 @@ const PETALS_PER_TAP = 5;
 const SECONDS_BETWEEN_LONE_PETALS = 9;
 const BLOOM_HEIGHT_IN_DRAWING = 100 / 400;
 
-function randomBetween(min, max) {
-  return min + Math.random() * (max - min);
-}
-
 function bloomPosition() {
   const art = roseArt.getBoundingClientRect();
   return {
     x:
       art.left +
       art.width / 2 +
-      randomBetween(-art.width * 0.2, art.width * 0.2),
-    y: art.top + art.height * BLOOM_HEIGHT_IN_DRAWING + randomBetween(-10, 10),
+      playground.random(-art.width * 0.2, art.width * 0.2),
+    y:
+      art.top +
+      art.height * BLOOM_HEIGHT_IN_DRAWING +
+      playground.random(-10, 10),
   };
 }
 
 function dropPetal() {
   const start = bloomPosition();
-  const driftX = randomBetween(-innerWidth * 0.35, innerWidth * 0.35);
-  const fallY = randomBetween(innerHeight * 0.4, innerHeight * 0.65);
-  const sway = randomBetween(40, 110) * (Math.random() < 0.5 ? -1 : 1);
-  const spin = randomBetween(200, 520);
+  const driftX = playground.random(-innerWidth * 0.35, innerWidth * 0.35);
+  const fallY = playground.random(innerHeight * 0.4, innerHeight * 0.65);
+  const sway = playground.random(40, 110) * (Math.random() < 0.5 ? -1 : 1);
+  const spin = playground.random(200, 520);
 
   const petal = document.createElement("div");
   petal.className = "petal";
@@ -55,7 +54,7 @@ function dropPetal() {
       },
     ],
     {
-      duration: randomBetween(4000, 5600),
+      duration: playground.random(4000, 5600),
       easing: "ease-in-out",
     },
   );

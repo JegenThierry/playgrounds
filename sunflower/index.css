@@ -43,19 +43,6 @@ body {
   }
 }
 
-@keyframes glow-pulse {
-  0%,
-  100% {
-    opacity: 0.6;
-    transform: translateX(-50%) scale(1);
-  }
-
-  50% {
-    opacity: 0.9;
-    transform: translateX(-50%) scale(1.1);
-  }
-}
-
 @keyframes sun-pulse {
   0%,
   100% {
@@ -154,20 +141,13 @@ body {
 }
 
 .flower-glow {
-  position: absolute;
+  --glow-color: rgba(255, 240, 150, 0.55);
+  --glow-max: 0.9;
   top: -10px;
-  left: 50%;
   width: 220px;
   height: 220px;
-  transform: translateX(-50%);
-  background: radial-gradient(
-    circle,
-    rgba(255, 240, 150, 0.55) 0%,
-    transparent 70%
-  );
   filter: blur(15px);
   z-index: 0;
-  animation: glow-pulse 4s infinite;
 }
 
 .stem {
